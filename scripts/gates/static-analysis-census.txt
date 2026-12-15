@@ -1,0 +1,292 @@
+/usr/include/linux/fs.h:408:9: warning: preprocessor token RWF_HIPRI redefined
+/usr/include/linux/fs.h:411:9: warning: preprocessor token RWF_DSYNC redefined
+/usr/include/linux/fs.h:414:9: warning: preprocessor token RWF_SYNC redefined
+/usr/include/linux/fs.h:417:9: warning: preprocessor token RWF_NOWAIT redefined
+/usr/include/linux/fs.h:420:9: warning: preprocessor token RWF_APPEND redefined
+/usr/include/linux/fs.h:423:9: warning: preprocessor token RWF_NOAPPEND redefined
+/usr/include/linux/fs.h:426:9: warning: preprocessor token RWF_ATOMIC redefined
+/usr/include/linux/fs.h:429:9: warning: preprocessor token RWF_DONTCACHE redefined
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:45:9: this was the original definition
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:46:9: this was the original definition
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:47:9: this was the original definition
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:48:9: this was the original definition
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:49:9: this was the original definition
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:50:9: this was the original definition
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:51:9: this was the original definition
+/usr/include/x86_64-linux-gnu/bits/uio-ext.h:53:9: this was the original definition
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:1232:50: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:1232:50: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:123:23: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:1243:50: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:1243:50: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:1253:50: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:1253:50: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:130:26: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2036:60: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2036:60: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2047:60: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2047:60: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2058:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2058:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2069:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2069:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2139:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2139:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2150:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2150:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2161:62: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2161:62: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2172:62: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2172:62: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:223:22: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:223:30: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:223:38: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:223:46: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:223:54: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:223:62: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:223:70: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2242:60: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2242:60: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2253:60: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2253:60: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2264:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2264:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2275:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2275:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:232:22: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:232:30: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:232:38: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:232:46: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:232:54: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:232:62: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:232:70: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2345:60: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2345:60: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2356:60: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2356:60: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2367:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2367:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2378:61: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2378:61: error: got __W
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:241:32: error: Expected ) in expression
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:241:32: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2449:52: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2449:52: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2460:53: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2460:53: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2471:53: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2471:53: error: got __B
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2482:47: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2482:47: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2493:51: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2493:51: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2504:52: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2504:52: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2515:52: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2515:52: error: got __B
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2526:46: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2526:46: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2676:46: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2676:46: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2686:51: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2686:51: error: got __C
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2697:51: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2697:51: error: got __B
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2708:45: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2708:45: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2718:50: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2718:50: error: got __C
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2729:50: error: Expected ) in function call
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2729:50: error: got __B
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:2936:26: error: constant 0.0f16 is not a valid number
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:38:18: error: Expected ; at end of declaration
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:38:18: error: got __v8hf
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:38:9: warning: '_Float16' has implicit type
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:58:41: error: Expected ; at end of statement
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:58:41: error: got {
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7209:36: error: Expected ) in function declarator
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7209:36: error: got __A
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7215:3: error: Expected ; at the end of type declaration
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7215:3: error: got }
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7217:20: error: Expected ; at end of declaration
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7217:20: error: got _mm512_set1_ps
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7217:3: error: Trying to use reserved word 'return' as identifier
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7218:1: error: Expected ; at the end of type declaration
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16intrin.h:7218:1: error: got }
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16vlintrin.h:41:1: error: Expected ; at the end of type declaration
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16vlintrin.h:41:1: error: got }
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16vlintrin.h:48:1: error: Expected ; at the end of type declaration
+/usr/lib/gcc/x86_64-linux-gnu/14//include/avx512fp16vlintrin.h:48:1: error: too many errors
+include/alecto.h:103:55: warning: cast truncates bits from constant value (4143564b becomes 4b)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41454447 becomes 47)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41454b31 becomes 31)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (4146524d becomes 4d)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41475244 becomes 44)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (414b4559 becomes 59)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (4151554f becomes 4f)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41524654 becomes 54)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41534544 becomes 44)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41535943 becomes 43)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41535953 becomes 53)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (4154454e becomes 4e)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41545247 becomes 47)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (41555352 becomes 52)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (56504331 becomes 31)
+include/alecto.h:103:55: warning: cast truncates bits from constant value (800 becomes 0)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (414356 becomes 56)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (414544 becomes 44)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (41454b becomes 4b)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (414652 becomes 52)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (414752 becomes 52)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (414b45 becomes 45)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (415155 becomes 55)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (415246 becomes 46)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (415345 becomes 45)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (415359 becomes 59)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (415445 becomes 45)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (415452 becomes 52)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (415553 becomes 53)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (565043 becomes 43)
+include/alecto.h:103:69: warning: cast truncates bits from constant value (ffffff becomes ff)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4143 becomes 43)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4145 becomes 45)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4146 becomes 46)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4147 becomes 47)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (414b becomes 4b)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4151 becomes 51)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4152 becomes 52)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4153 becomes 53)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4154 becomes 54)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (4155 becomes 55)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (5650 becomes 50)
+include/alecto.h:103:86: warning: cast truncates bits from constant value (ffff becomes ff)
+src/auth/auth.c: note: in included file (through include/auth.h):
+src/auth/auth.c:1386:5: warning: symbol 'a_auth_branch_charge' was not declared. Should it be static?
+src/auth/auth.c:1882:5: warning: symbol 'a_auth_quota_peek' was not declared. Should it be static?
+src/auth/auth.c:501:6: warning: symbol 'a_auth_env' was not declared. Should it be static?
+src/auth/auth.c:509:5: warning: symbol 'a_auth_counters' was not declared. Should it be static?
+src/auth/auth.c:570:5: warning: symbol 'a_auth_lookup' was not declared. Should it be static?
+src/auth/auth.c:653:5: warning: symbol 'a_auth_password_check' was not declared. Should it be static?
+src/compute/edge.c: note: in included file (through include/edge.h):
+src/compute/edge.c:454:5: warning: symbol 'a_edge_sql' was not declared. Should it be static?
+src/compute/wasm_jit.c:1122:6: warning: symbol 'a_wjit_fn_info' was not declared. Should it be static?
+src/compute/wasm_jit.c:1147:6: warning: symbol 'a_wjit_new' was not declared. Should it be static?
+src/compute/wasm_jit.c:1158:6: warning: symbol 'a_wjit_fn_free' was not declared. Should it be static?
+src/compute/wasm_jit.c:1160:6: warning: symbol 'a_wjit_free' was not declared. Should it be static?
+src/compute/wasm_jit.c:1175:6: warning: symbol 'a_wjit_set_threshold' was not declared. Should it be static?
+src/compute/wasm_jit.c:1176:6: warning: symbol 'a_wjit_stat' was not declared. Should it be static?
+src/compute/wasm_jit.c:1245:5: warning: symbol 'a_wjit_compile' was not declared. Should it be static?
+src/compute/wasm_jit.c:1267:5: warning: symbol 'a_wjit_run' was not declared. Should it be static?
+src/compute/wasm_jit.c:1284:5: warning: symbol 'a_wjit_track' was not declared. Should it be static?
+src/compute/wasm_jit.c:1306:5: warning: symbol 'a_wjit_invoke' was not declared. Should it be static?
+src/compute/wasm_jit.c:146:48: warning: cast truncates bits from constant value (80000000 becomes 0)
+src/compute/wasm_jit.c:146:63: warning: cast truncates bits from constant value (800000 becomes 0)
+src/compute/wasm_jit.c:146:81: warning: cast truncates bits from constant value (8000 becomes 0)
+src/consensus/cluster.c:82:5: warning: symbol 'a_cluster_shard_of' was not declared. Should it be static?
+src/consensus/proto.c: note: in included file (through include/proto.h):
+src/index/columnar/columnar.c:1058:49: warning: cast truncates bits from constant value (4143 becomes 43)
+src/index/columnar/columnar.c:1059:49: warning: cast truncates bits from constant value (414350 becomes 50)
+src/index/columnar/columnar.c:1060:24: warning: cast truncates bits from constant value (41435030 becomes 30)
+src/index/columnar/columnar.c:1240:5: warning: symbol 'a_col_arrow_emitted' was not declared. Should it be static?
+src/index/columnar/columnar.c:1296:20: warning: symbol 'a_col_plan_ops' was not declared. Should it be static?
+src/index/columnar/columnar.c:202:22: error: undefined identifier '__builtin_cpu_supports'
+src/index/columnar/columnar.c:323:65: warning: cast truncates bits from constant value (414c becomes 4c)
+src/index/columnar/columnar.c:324:31: warning: cast truncates bits from constant value (414c50 becomes 50)
+src/index/columnar/columnar.c:324:52: warning: cast truncates bits from constant value (414c5031 becomes 31)
+src/index/columnar/columnar.c:453:75: warning: cast truncates bits from constant value (4653 becomes 53)
+src/index/columnar/columnar.c:454:36: warning: cast truncates bits from constant value (465354 becomes 54)
+src/index/columnar/columnar.c:454:61: warning: cast truncates bits from constant value (46535431 becomes 31)
+src/index/columnar/columnar.c:71:65: warning: cast truncates bits from constant value (4143 becomes 43)
+src/index/columnar/columnar.c:72:31: warning: cast truncates bits from constant value (414350 becomes 50)
+src/index/columnar/columnar.c:72:52: warning: cast truncates bits from constant value (41435047 becomes 47)
+src/index/fts/fts.c: note: in included file (through /usr/lib/gcc/x86_64-linux-gnu/14//include/immintrin.h):
+src/index/geo/geo.c:1184:20: warning: symbol 'a_geo_plan_ops' was not declared. Should it be static?
+src/index/geo/geo.c:353:49: warning: cast truncates bits from constant value (4147 becomes 47)
+src/index/geo/geo.c:354:49: warning: cast truncates bits from constant value (414745 becomes 45)
+src/index/geo/geo.c:355:24: warning: cast truncates bits from constant value (4147454f becomes 4f)
+src/index/ts/ts.c:260:72: warning: cast truncates bits from constant value (4154 becomes 54)
+src/index/ts/ts.c:261:34: warning: cast truncates bits from constant value (415453 becomes 53)
+src/index/ts/ts.c:261:59: warning: cast truncates bits from constant value (41545350 becomes 50)
+src/index/ts/ts.c:542:49: warning: cast truncates bits from constant value (4154 becomes 54)
+src/index/ts/ts.c:543:49: warning: cast truncates bits from constant value (415453 becomes 53)
+src/index/ts/ts.c:544:24: warning: cast truncates bits from constant value (41545330 becomes 30)
+src/index/ts/ts.c:897:20: warning: symbol 'a_ts_plan_ops' was not declared. Should it be static?
+src/index/vec/vector.c:1441:5: warning: symbol 'a_vec_ivf_train' was not declared. Should it be static?
+src/index/vec/vector.c:1578:5: warning: symbol 'a_vec_ivf_probe' was not declared. Should it be static?
+src/index/vec/vector.c:1585:6: warning: symbol 'a_vec_ivf_info' was not declared. Should it be static?
+src/index/vec/vector.c:1592:5: warning: symbol 'a_vec_vpage_count' was not declared. Should it be static?
+src/index/vec/vector.c:1594:5: warning: symbol 'a_vec_f16_loc' was not declared. Should it be static?
+src/index/vec/vector.c:1614:6: warning: symbol 'a_vec_set_parallel' was not declared. Should it be static?
+src/index/vec/vector.c:1621:5: warning: symbol 'a_vec_stat_est' was not declared. Should it be static?
+src/index/vec/vector.c:1622:5: warning: symbol 'a_vec_stat_rerank' was not declared. Should it be static?
+src/index/vec/vector.c:1625:5: warning: symbol 'a_vec_dbg_indeg' was not declared. Should it be static?
+src/index/vec/vector.c:1628:5: warning: symbol 'a_vec_dbg_zero_inbound' was not declared. Should it be static?
+src/net/arrow_flight.c: note: in included file (through include/arrow.h):
+src/net/arrow_flight.c:682:5: warning: symbol 'a_arrow_schema_export' was not declared. Should it be static?
+src/net/arrow_flight.c:806:5: warning: symbol 'a_arrow_batch_export' was not declared. Should it be static?
+src/net/http.c:229:8: warning: symbol 'g_http_requests' was not declared. Should it be static?
+src/net/pgwire.c:240:5: warning: symbol 'g_pgwire_exec_runs' was not declared. Should it be static?
+src/net/pgwire.c:241:5: warning: symbol 'g_pgwire_portal_replays' was not declared. Should it be static?
+src/net/pgwire.c:242:23: warning: symbol 'g_pgwire_rd_misses' was not declared. Should it be static?
+src/net/pgwire.c:242:5: warning: symbol 'g_pgwire_rd_hits' was not declared. Should it be static?
+src/net/sync.c: note: in included file (through include/catalog.h):
+src/net/sync.c:148:17: warning: symbol 'g_sync_log_dropped' was not declared. Should it be static?
+src/net/sync.c:324:5: warning: symbol 'a_sync_hook_ver_next' was not declared. Should it be static?
+src/query/exec/parallel.c:1578:5: warning: symbol 'a_parallel_debug_shards' was not declared. Should it be static?
+src/query/exec/parallel.c:1592:6: warning: symbol 'a_parallel_debug_slow' was not declared. Should it be static?
+src/query/exec/session.c:106:5: warning: symbol 'a_sess_debug_scan_steps' was not declared. Should it be static?
+src/query/exec/session.c:230:5: warning: symbol 'a_sess_debug_ssi_aborts' was not declared. Should it be static?
+src/query/exec/session.c:569:5: warning: symbol 'a_sess_debug_ssi_mistracked' was not declared. Should it be static?
+src/query/jit/jit.c:1793:5: warning: symbol 'a_jit_xstat' was not declared. Should it be static?
+src/query/jit/jit.c:1796:6: warning: symbol 'a_jit_xstat_reset' was not declared. Should it be static?
+src/query/jit/jit.c:2848:5: warning: symbol 'a_jit_compile_sql' was not declared. Should it be static?
+src/query/jit/jit_a64.c:1215:8: warning: symbol 'a64_enc_case' was not declared. Should it be static?
+src/query/jit/jit_vec.c:833:5: warning: symbol 'a_jit_vec_f16dec_c' was not declared. Should it be static?
+src/query/jit/jit_vec.c:842:6: warning: symbol 'a_jit_vec_f16enc_c' was not declared. Should it be static?
+src/query/jit/jit_vec_a64.c:564:5: warning: symbol 'a_jit_vec_rabitq_a64' was not declared. Should it be static?
+src/query/jit/jit_vec_a64.c:581:5: warning: symbol 'a_jit_vec_f16_a64' was not declared. Should it be static?
+src/query/jit/jit_vec_a64.c:601:8: warning: symbol 'a64vec_enc_case' was not declared. Should it be static?
+src/query/parser/sql.c: note: in included file (through include/sql.h):
+src/query/planner/plan.c:265:5: warning: symbol 'a_sql_band' was not declared. Should it be static?
+src/sim/check.c:56:5: warning: symbol 'g_unverified' was not declared. Should it be static?
+src/sim/sim_dbsp.c: note: in included file (through include/catalog.h):
+src/sim/sim_dbsp.c:1774:5: warning: symbol 'a_simw4_dbsp_bind' was not declared. Should it be static?
+src/sim/sim_dbsp.c:1926:5: warning: symbol 'a_simw4_dbsp_start' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2165:6: warning: symbol 'a_simw4_dbsp_band' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2166:6: warning: symbol 'a_simw4_dbsp_tid' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2169:6: warning: symbol 'a_simw4_dbg_reg' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2178:6: warning: symbol 'a_simw4_dbg_ids' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2182:5: warning: symbol 'a_simw4_dbsp_failmsg' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2189:5: warning: symbol 'a_simw4_dbsp_stats' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2195:5: warning: symbol 'a_simw4_dbsp_digest' was not declared. Should it be static?
+src/sim/sim_dbsp.c:2215:6: warning: symbol 'a_simw4_dbsp_faults_active' was not declared. Should it be static?
+src/sim/sim_dbsp.c:553:6: warning: symbol 'a_simw4_dbsp_observe' was not declared. Should it be static?
+src/sim/sim_dbsp.c:824:5: warning: symbol 'a_simw4_dbsp_apply' was not declared. Should it be static?
+src/sim/sim_sec.c:284:5: warning: symbol 'a_simw4_sec_tenants' was not declared. Should it be static?
+src/sim/sim_sec.c:285:6: warning: symbol 'a_simw4_sec_counter' was not declared. Should it be static?
+src/sim/sim_sec.c:288:6: warning: symbol 'a_simw4_sec_failmsg' was not declared. Should it be static?
+src/sim/sim_tx.c:1424:5: warning: symbol 'a_sim_work_e60_latch' was not declared. Should it be static?
+src/sim/sim_tx.c:1433:5: warning: symbol 'a_sim_work_e60_latefix_fired' was not declared. Should it be static?
+src/sim/sim_tx.c:1439:5: warning: symbol 'a_sim_work_e60_latefix_count' was not declared. Should it be static?
+src/storage/core/catalog.c: note: in included file (through include/catalog.h):
+src/storage/core/db.c:1653:13: warning: symbol 'a_db_wal_seg_bytes' was not declared. Should it be static?
+src/storage/core/db.c:1656:13: warning: symbol 'a_db_wal_seg_max' was not declared. Should it be static?
+src/storage/core/db.c:1781:5: warning: symbol 'a_tree_dbg_scan' was not declared. Should it be static?
+src/storage/core/vpage.c: note: in included file (through include/vpage.h):
+src/storage/io/env.c: note: in included file (through /usr/include/linux/io_uring.h):
+src/storage/io/env.c: note: in included file (through /usr/include/x86_64-linux-gnu/sys/uio.h, include/env.h):
+src/storage/io/pool.c: note: in included file (through include/pool.h):
+src/storage/io/pool.c:1176:6: warning: symbol 'a_pool_prefetch' was not declared. Should it be static?
+src/storage/io/pool.c:1237:6: warning: symbol 'a_pool_debug_lists' was not declared. Should it be static?
+src/storage/io/wal.c:766:5: warning: symbol 'a_wal_seg_bytes' was not declared. Should it be static?
+src/storage/io/wal.c:769:5: warning: symbol 'a_wal_seg_max' was not declared. Should it be static?
+src/storage/io/wal.c:774:5: warning: symbol 'a_wal_batch_avg' was not declared. Should it be static?
+src/storage/io/wal.c:775:5: warning: symbol 'a_wal_is_uring' was not declared. Should it be static?
+src/storage/io/wal.c:783:6: warning: symbol 'a_wal_bt' was not declared. Should it be static?
+src/stream/cdc.c: note: in included file (through include/catalog.h):
+src/stream/dbsp.c:310:6: warning: symbol 'a_dbsp_set_raw' was not declared. Should it be static?
+src/stream/dbsp.c:661:5: warning: symbol 'a_dbsp_encode_state' was not declared. Should it be static?
+src/stream/dbsp.c:747:5: warning: symbol 'a_dbsp_restore_state' was not declared. Should it be static?
+src/tx/txn.c:1442:5: warning: symbol 'a_txn_debug_swept' was not declared. Should it be static?
+src/tx/txn.c:1454:5: warning: symbol 'a_txn_debug_sweep_publishes' was not declared. Should it be static?
+src/tx/txn.c:245:5: warning: symbol 'a_txn_debug_zombie_leaks' was not declared. Should it be static?

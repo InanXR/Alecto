@@ -1,0 +1,112 @@
+# tools/errors.src — THE CATALOG'S SINGLE SOURCE (0.0.2 item-58 Δ5).
+#
+# PostgreSQL's errcodes.txt pattern, zero-dep: this one table generates
+# (via cmd/gen_errors.c) the C catalog table (src/util/error_catalog.inc,
+# included by src/util/error.c), the client-embeddable registry
+# (errors.json at the repo root), and the catalog table in
+# docs/reference/ERRORS.md. The doc/catalog bidirectional gate is
+# structurally true because all three artifacts share one source; the
+# never-renamed law gets its single point of enforcement here.
+#
+# FORMAT (never a parser puzzle: one law per line):
+#   - '#' lines are comments; they flow verbatim into the .inc as C
+#     block comments (the per-row provenance stories live with the row).
+#   - One row per catalog id (17 fields, mirroring include/error.h's
+#       AErrCat order):
+#       id|ENUM|sqlstate|SEVERITY|message|hint|fix|legacy_retry|engine_rc|
+#       retry_class|retry_after_ms|fix_action|fix_probe|if_applied|
+#       if_not_applied|rationale|fault_class
+#     Field law: empty or '-' = NULL/0. severity one of ERROR|FATAL|PANIC.
+#     legacy_retry is the frozen pre-Δ2 string ("false"|"true"|
+#     "after_backoff"); retry_class is the Δ2 machine truth (never|
+#     retry_same|wait|correct_state|probe). Derivation law: legacy
+#     derives from (class, after_ms) — never/correct_state/probe ->
+#     "false"; retry_same with after_ms 0 -> "true"; retry_same with a
+#     backoff hint or wait -> "after_backoff". THE UPGRADE SET: rows
+#     whose Δ2 class CHANGED the published advice keep their frozen
+#     legacy even where the derivation differs — E0022 (false ->
+#     wait: the alpha said "do not retry"; the taxonomy says "recon-
+#     nect after a backoff", the honest class for a dead node). A new
+#     unlisted mismatch is a generation error, so drift cannot sneak
+#     in. engine_rc is the A_ERR_* name or '-'. No '|' may appear
+#     inside any field (the generator refuses it loudly).
+#   - ids are explicit and stable: the C enum (include/error.h) pins
+#     the same numbers; designated initializers make drift a compile
+#     error. Never renumber, never rename a message.
+#
+# ---- @rows (everything above is this file's own doc; below flows) ------
+1|A_EID_DUPLICATE_KEY|23505|ERROR|duplicate key value violates unique constraint||delete the conflicting row first, or change the key value|false|-|correct_state|0|none|-|-|-|-|client
+2|A_EID_VALUE_TOO_LONG|22001|ERROR|value too long|the literal exceeds the length limit for its type|shorten the value to the type's documented limit|false|A_ERR_TOOBIG|correct_state|0|none|-|-|-|-|client
+3|A_EID_DIVISION_BY_ZERO|22012|ERROR|division by zero||exclude the zero divisor with a CASE or NULLIF guard|false|-|correct_state|0|none|-|-|-|-|client
+4|A_EID_INVALID_SYNTAX|42601|ERROR|invalid syntax||check the statement against the documented grammar|false|-|correct_state|0|rewrite|-|-|-|-|client
+5|A_EID_RELATION_NOT_FOUND|42P01|ERROR|relation "%s" does not exist||create the table first, or spell the name exactly as registered|false|-|correct_state|0|none|-|-|-|-|client
+6|A_EID_COLUMN_NOT_FOUND|42703|ERROR|column "%s" does not exist||project an existing column (SELECT * lists the table's columns)|false|-|correct_state|0|rewrite|-|-|-|-|client
+7|A_EID_UNTERMINATED_STRING|42601|ERROR|unterminated string literal|the input ended before the closing quote|close the literal ('' escapes a single quote)|false|-|correct_state|0|none|-|-|-|-|client
+8|A_EID_SYNTAX_AT_OR_NEAR|42601|ERROR|syntax error at or near "%s"||check the token and the grammar at the marked position|false|-|correct_state|0|rewrite|-|-|-|-|client
+9|A_EID_FEATURE_NOT_SUPPORTED|0A000|ERROR|feature not supported||use a supported statement form (see docs/reference/ERRORS.md)|false|-|never|0|none|-|-|-|-|client
+10|A_EID_INSUFFICIENT_RESOURCES|54000|ERROR|insufficient resources|a statement-shape or size limit was crossed|split the statement or reduce its width (see docs/reference/ERRORS.md)|false|-|correct_state|0|none|-|-|-|-|client
+# E0011: class 40 — stock drivers auto-retry with backoff; the plan's
+# Δ2 names this the retry_same row par excellence, and the backoff
+# hint (25 ms initial; escalation is the driver's job) rides after_ms.
+11|A_EID_SERIALIZATION_FAILURE|40001|ERROR|serialization failure: retry the statement|the transaction conflicted under SSI and was aborted|retry the statement with a fresh transaction (stock drivers auto-retry this class)|after_backoff|A_ERR_BUSY|retry_same|25|none|-|-|-|-|mixed
+12|A_EID_PROTOCOL_VIOLATION|08P01|ERROR|protocol violation||send the message the protocol expects at this point|false|-|never|0|none|-|-|-|-|client
+13|A_EID_UNDEFINED_PARAMETER|42P02|ERROR|no value supplied for a parameter||bind a value for every $n placeholder before execute|false|-|correct_state|0|param|-|-|-|-|client
+# E0014: the client path auto-rediscovers; the taxonomy carries the
+# "re-issue" contract so agents can imitate it.
+14|A_EID_NOT_THE_LEADER|40002|ERROR|not the leader: retry against the current leader|the submission reached a follower; leadership moved or has not settled|rediscover the leader and resubmit (the client path does this automatically)|true|-|retry_same|0|none|-|-|-|-|mixed
+15|A_EID_WAL_WRITE_IO|58030|FATAL|i/o error writing the write-ahead log|the durable log write failed; the transaction did not commit|check the node's disk and restart the node if the device is gone|false|-|never|0|none|-|-|-|-|server
+16|A_EID_OUT_OF_MEMORY|54000|ERROR|out of memory||reduce the statement's footprint or raise the process caps|false|A_ERR_NOMEM|correct_state|0|none|-|-|-|-|mixed
+17|A_EID_IO_ERROR|58030|ERROR|i/o error|a storage read or write failed|check the node's disk; the failed operation did not take effect|false|A_ERR_IO|never|0|none|-|-|-|-|server
+18|A_EID_CORRUPT|XX001|ERROR|data corrupted: a checksum or sanity check failed|bytes on the disk do not match their checksum|restore from backup; do not trust the affected pages|false|A_ERR_CORRUPT|never|0|none|-|-|-|-|server
+19|A_EID_NO_DATA|02000|ERROR|no data found|the requested key is absent|check the key; insert the row first when it must exist|false|A_ERR_NOTFOUND|correct_state|0|none|-|-|-|-|client
+20|A_EID_DIVERGED|XX001|PANIC|the durable log diverged from the cluster inside the applied prefix|state is untrustworthy (the fail-stop law)|stop the node and restore it from a quorum-healthy peer|false|A_ERR_DIVERGED|never|0|none|-|-|-|-|server
+21|A_EID_WAL_HOLE|XX001|PANIC|a write-ahead log block was never durably flushed|the tail past the hole is torn|stop the node; recovery must run before serving|false|A_ERR_WALHOLE|never|0|none|-|-|-|-|server
+# E0022: the wait class — reconnect once the node is back; 1000 ms is
+# the documented backoff hint (Δ2's after_ms). THE UPGRADE SET row:
+# the frozen legacy says "false" (the alpha's advice), the taxonomy
+# upgrades it to wait — the one sanctioned legacy/class divergence.
+22|A_EID_NODE_CLOSED|57P01|FATAL|the serving node went away||reconnect once the node is back|false|A_ERR_CLOSED|wait|1000|none|-|-|-|-|server
+23|A_EID_OUT_OF_RANGE|22003|ERROR|value out of range|the computed value does not fit the result type|narrow the inputs or cast through a wider type|false|A_ERR_RANGE|correct_state|0|none|-|-|-|-|client
+24|A_EID_INVALID_TEXT|22P02|ERROR|invalid text representation|the input is not a valid value of the expected type|send the value in the documented format|false|-|correct_state|0|none|-|-|-|-|client
+25|A_EID_QUERY_CANCELED|57014|ERROR|query was canceled||check whether the client or a timeout issued the cancel|false|-|never|0|none|-|-|-|-|client
+26|A_EID_AUTH_FAILED|28P01|ERROR|authentication failed|the credentials did not match the stored verifier|check the username and password the client sent|false|-|never|0|none|-|-|-|-|client
+# ---- E0027..E0030: the w-sec amendment (items 67/68) --------------------
+# E0027: the MongoBleed class — the doctrine refusal names both options.
+27|A_EID_NO_USERS_REMOTE|28000|FATAL|cannot serve without credentials on a non-loopback bind ("%s")|the server would accept unauthenticated sessions from off-box|provision a user first (bootstrap or the credential file) or bind loopback, where trust auth stays for development|false|-|never|0|none|-|-|-|-|server
+# E0028: the credential file's law — owner-only, one user:verifier row.
+28|A_EID_CRED_FILE_REFUSED|42501|FATAL|credential file "%s" refused|the site detail names the refusing rule|make the file owner-only (mode 0600) and keep one user:verifier line per row|false|-|never|0|none|-|-|-|-|server
+# E0029/E0030: the deterministic statement wall (the agent guardrails).
+29|A_EID_STMT_CLASS_DENIED|42501|ERROR|statement class "%s" is denied for this api key|the key's guardrail profile does not allow this statement class|grant the class in the key's guardrail profile or use a key that allows it|false|-|never|0|none|-|-|-|-|client
+30|A_EID_TABLE_FORBIDDEN|42501|ERROR|table "%s" is forbidden for this api key|the key's guardrail profile forbids this table|remove the table from the key's forbidden list or use an unrestricted key|false|-|never|0|none|-|-|-|-|client
+# ---- E0031: 0.0.2 item-58 Δ1 — THE CLAIM ---------------------------------
+# FoundationDB's commit_unknown_result, the class no SQL database
+# ships: the leader was lost after submit; the commit may or may not
+# be in the log. The fix is a NEW action kind — probe — and the payload
+# teaches read-before-retry mechanically: the submit watermark
+# (sys.submits, this wave's item-60 surface) commits in the SAME raft
+# entry as the write, so post-settle it answers "applied?" without a
+# human. Safety rides the client-dedup durability contract (A5, C-2's
+# seam; the window is documented in ERRORS.md and the wave report).
+31|A_EID_COMMIT_UNKNOWN|40001|ERROR|commit outcome unknown|the leader was lost after submit; the commit may or may not be in the log|probe the submit watermark, then skip if the write applied or re-issue if it did not|false|-|probe|0|probe|SELECT last_req FROM sys_submits WHERE client = %u|skip|re-issue|the leader was lost after submit; the commit may or may not be in the log|mixed
+# ---- E0032: β-3's stack-depth law (A25) ----------------------------------
+32|A_EID_STATEMENT_TOO_COMPLEX|54001|ERROR|statement too complex|nesting exceeds the engine's depth limits|reduce the expression, subquery, or recursive CTE nesting depth|false|-|correct_state|0|none|-|-|-|-|client
+# ---- E0033..E0036: 0.0.2 item-58 Δ3's enumeration sweep ------------------
+# E0033: the ORA-600 prohibition — the handler-contract violation gets
+# its own id; internal context (file/line) rides only the debug form.
+33|A_EID_HANDLER_FAILED|XX000|ERROR|query handler failed|the embedded handler returned a failure without an error record|check the embedded handler; the server log's debug record carries the context|false|-|never|0|none|-|-|-|-|server
+# E0034/E0035/E0036: the name-lookup absences that rode borrowed
+# identities before (their fixes now tell the truth). Wire bytes
+# unchanged — the D3 law: the site's message is the wire authority.
+34|A_EID_STMT_ABSENT|26000|ERROR|prepared statement does not exist|no prepared statement carries this name in the session|parse the statement under this name first, or use an existing one|false|-|correct_state|0|none|-|-|-|-|client
+35|A_EID_PORTAL_ABSENT|34000|ERROR|portal does not exist|no portal carries this name in the session|bind the statement into this portal first, or use an existing one|false|-|correct_state|0|none|-|-|-|-|client
+36|A_EID_ROLE_ABSENT|28000|FATAL|role does not exist|no provisioned role carries this name|provision the role (bootstrap or the credential file) or connect as an existing user|false|-|correct_state|0|none|-|-|-|-|client
+# ---- item 55 + A30/A32 (the pgwire 2.0 surface rows) ---------------------
+# E0037: A30's clean refusal — the connection cap answers with the
+# cataloged class instead of a hang; wait/1000: drivers retry the pool.
+# (The legacy cell reads "false" — the row joins E0022 in the upgrade
+# set: the taxonomy's wait advice supersedes the pre-Δ2 string.)
+37|A_EID_TOO_MANY_CLIENTS|53300|ERROR|too many clients|the connection cap refused the session|retry when a connection frees (drivers honor the pool timeout)|false|-|wait|1000|none|-|-|-|-|server
+# E0038/E0039: the txn-bracket guard rails (BEGIN/COMMIT over the
+# replicated a_txn machinery — the wire txn lands with item 55).
+38|A_EID_TXN_IN_PROGRESS|25001|ERROR|there is already a transaction in progress|BEGIN arrived while the session holds an open transaction|commit or roll back the current transaction first|false|-|never|0|none|-|-|-|-|client
+39|A_EID_NO_TXN|25P01|ERROR|there is no transaction in progress|COMMIT or ROLLBACK arrived with no open transaction|begin a transaction first|false|-|never|0|none|-|-|-|-|client

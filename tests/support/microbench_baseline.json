@@ -1,0 +1,11 @@
+{
+  "_law": "A27 tiered microbenchmarks: per-op median+MAD; gate = max(3*mad, 20% of median)",
+  "_per": "wall-ns per repetition (iters op instances each)",
+  "ops": [
+    {"op": "crc32c_block64k", "iters": 200, "median": 6038247.0, "mad": 94874.0},
+    {"op": "rng_splitmix64", "iters": 200000, "median": 311975.0, "mad": 4880.0},
+    {"op": "hmap_mixed", "iters": 200000, "median": 3506614.0, "mad": 64434.0},
+    {"op": "slab_cycle", "iters": 100000, "median": 833182.0, "mad": 3360.0},
+    {"op": "sql_parse", "iters": 2000, "median": 2078401.0, "mad": 18127.0}
+  ]
+}

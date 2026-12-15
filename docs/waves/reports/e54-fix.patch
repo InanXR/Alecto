@@ -1,0 +1,236 @@
+diff --git a/src/consensus/cluster.c b/src/consensus/cluster.c
+index 9bfdf35..6a08238 100644
+--- a/src/consensus/cluster.c
++++ b/src/consensus/cluster.c
+@@ -878,6 +878,15 @@ static int apply_ent(ANode* n, GState* g, const ARaftEnt* e){
+         case CL_OP_GET: {
+             u64 v=0;
+             int rc = a_db_get(n->db, p->k, &v, 0);
++            if (getenv("CHQDBG"))
++                fprintf(stderr, "[getreply] node%u g%u k=%llu idx=%llu term=%llu cli=%u req=%llu v=%llu rc=%d commit=%llu applied=%llu snap=%llu resync=%d\n",
++                    n->cfg.self_id, gi, (unsigned long long)p->k,
++                    (unsigned long long)e->index, (unsigned long long)e->term,
++                    p->client_id, (unsigned long long)p->req_id,
++                    (unsigned long long)v, rc,
++                    (unsigned long long)g->raft.commit_index,
++                    (unsigned long long)g->raft.last_applied,
++                    (unsigned long long)g->raft.snap_idx, g->raft.resync_needed);
+             if (a_debug && rc!=A_OK){
+                 extern int a_tree_dbg_scan(ADb*, u64);
+                 int inany = a_tree_dbg_scan(n->db, p->k);
+diff --git a/src/sim/check.c b/src/sim/check.c
+index 2ea1da1..4af7478 100644
+--- a/src/sim/check.c
++++ b/src/sim/check.c
+@@ -593,27 +593,49 @@ static u64 check_key_impl(AChecker* c, ChkOpRec** recs, int n, int allow_lost_ac
+          * acknowledged write is gone and NO linearization of the recorded
+          * history exists. That is a DURABILITY loss (the fault model's
+          * designed cost), not a consistency failure — iff the history
+-         * becomes consistent when this one ack is excused. Demote the last
+-         * acknowledged write to optional and re-search: only a key that is
+-         * STILL inconsistent is a true linearizability violation. */
+-        int dem = -1; u64 de = 0;
++         * becomes consistent when the phantom's acks are excused.
++         *
++         * engine-54 residue (the seed-10 pair): one lying flush fabricates
++         * a whole BATCH of acks — every entry it claimed to persist. A key
++         * whose retained history holds several acked writes from the same
++         * phantom window stays inconsistent after excusing only the last
++         * one, and the reclassification reported that durability loss as a
++         * linearizability violation. Demote successively earlier acked
++         * writes (latest end first) and re-search after each: the first k
++         * demotions that restore consistency classify the key as k lost
++         * acks; a key that stays inconsistent after EVERY acked write is
++         * excused is a true linearizability violation (a read that
++         * observed a value nothing wrote cannot be rescued by excusing
++         * writes — demotion makes an ack optional, it never invents a
++         * value). */
++        int dempos[64]; int ndem = 0;
+         for (int i=0;i<n;i++){
+             ChkOpRec* r = recs[i];
+             if ((r->op==CHK_PUT || r->op==CHK_DEL) && r->ok==1
+-                && (dem<0 || r->end >= de)){ dem = i; de = r->end; }
++                && ndem < 64) dempos[ndem++] = i;
+         }
+-        if (dem >= 0){
++        for (int i=1;i<ndem;i++){         /* end-descending insertion sort */
++            int kp = dempos[i], jx = i-1;
++            while (jx>=0 && recs[dempos[jx]]->end < recs[kp]->end){
++                dempos[jx+1] = dempos[jx]; jx--;
++            }
++            dempos[jx+1] = kp;
++        }
++        if (ndem){
+             ChkOpRec* mod[64];
+-            ChkOpRec demoted;
++            ChkOpRec demoted[64];
+             memcpy(mod, recs, (size_t)n * sizeof(ChkOpRec*));
+-            demoted = *recs[dem]; demoted.ok = 2;
+-            mod[dem] = &demoted;
+-            if (check_key_impl(c, mod, n, 0)==0){
+-                c->lost_acked++;
+-                if (getenv("CHQDBG"))
+-                    fprintf(stderr, "[lostack] key=%llu: acked write lost to a phantom commit — classified lost-ack\n",
+-                        (unsigned long long)recs[0]->key);
+-                return 0;
++            for (int k=1;k<=ndem;k++){
++                demoted[k-1] = *recs[dempos[k-1]];
++                demoted[k-1].ok = 2;
++                mod[dempos[k-1]] = &demoted[k-1];
++                if (check_key_impl(c, mod, n, 0)==0){
++                    c->lost_acked += (u64)k;
++                    if (getenv("CHQDBG"))
++                        fprintf(stderr, "[lostack] key=%llu: %d acked write(s) lost to a phantom commit — classified lost-ack\n",
++                            (unsigned long long)recs[0]->key, k);
++                    return 0;
++                }
+             }
+         }
+     }
+@@ -755,6 +777,22 @@ void a_check_tick(AChecker* c){
+         /* the fold's own DFS: exact over the complete window, sorted
+          * (synthetic records from earlier folds carry older starts) */
+         qsort(recs, (size_t)n, sizeof(ChkOpRec*), chkrec_cmp);
++        if (getenv("KWATCH")){
++            static u64 kw; static int kw_init;
++            if (!kw_init){ kw = strtoull(getenv("KWATCH"),0,10); kw_init = 1; }
++            if (k == kw){
++                fprintf(stderr, "[foldwin] key=%llu n=%d folded_so_far=%llu:", (unsigned long long)k, n, (unsigned long long)c->violations);
++                for (int i=0;i<n;i++){
++                    ChkOpRec* r = recs[i];
++                    fprintf(stderr, " [%c s=%llu e=%llu ok=%d v=%llu ret=%llu c%llu r%llu]",
++                        r->op==CHK_PUT?'P':(r->op==CHK_DEL?'D':'G'),
++                        (unsigned long long)r->start, (unsigned long long)r->end,
++                        r->ok, (unsigned long long)r->val, (unsigned long long)r->ret,
++                        (unsigned long long)r->client, (unsigned long long)r->req_id);
++                }
++                fprintf(stderr, "\n");
++            }
++        }
+         c->violations += check_key_chunked(c, recs, n);
+ 
+         /* the write skeleton of the window: last acked write by end
+@@ -885,12 +923,15 @@ void a_check_tick(AChecker* c){
+          * blocking contribution to max_start at every later fold. */
+         if (keep_synth && last) keep_synth->start = last->start;
+ 
+-        /* the psyn slots: candidates in, newest first */
++        /* the psyn slots: candidates in, newest first. The block is
++         * fetched UNCONDITIONALLY (created only when there are
++         * candidates): a fold with no candidates must still recognize
++         * and drop the key's stale slot records below. */
+         PSynBlock* blk = NULL;
+-        if (ncand > 0){
++        {
+             u64 bv = 0;
+             if (a_hmap_get(c->psyn, k, &bv)==A_OK) blk = (PSynBlock*)bv;
+-            if (!blk){
++            if (ncand > 0 && !blk){
+                 blk = (PSynBlock*)calloc(1, sizeof(PSynBlock));
+                 if (blk){
+                     blk->next = c->psyn_blocks;
+@@ -899,7 +940,6 @@ void a_check_tick(AChecker* c){
+                 }
+             }
+         }
+-        int prev_live = blk ? blk->live : 0;
+         if (blk){
+             blk->n = 0;
+             for (int i=0;i<ncand;i++){
+@@ -918,20 +958,31 @@ void a_check_tick(AChecker* c){
+         }
+         free(cand);
+ 
+-        /* compaction: keep the baseline, the active psyn slots and the
+-         * retained maybes; fold away everything else resolved (the
+-         * fold's DFS checked it; the verdict lives in c->violations,
+-         * the reachable values in the slots). */
++        /* compaction: keep the baseline and the retained maybes. ALL slot
++         * records are dropped here and re-appended from [0, blk->n) below —
++         * one definition of "a slot is in c->ops", self-healing by
++         * construction.
++         *
++         * engine-54 (the 41-violation class): the old prev_live delta
++         * (append [prev_live, blk->n)) assumed slots [0, live) were still
++         * in c->ops — but a fold that retained NOTHING (ncand==0) never
++         * fetched blk, dropped the stale slot records from c->ops (they
++         * are ordinary ok==1 records to that fold's compaction) and left
++         * blk->live untouched. The next retaining fold then rewrote slot
++         * 0 with a NEW possibly-final acked write, skipped appending it
++         * ([live=1, n=1) is empty), and the write silently left the
++         * retained history: a read that later observed its value became
++         * POSSMISS — a false linearizability violation against a correct
++         * engine (the retained write was the cluster's actual last
++         * committed write; the DFS that retained it had proven the
++         * history legal one fold earlier). */
+         size_t w = 0;
+         for (size_t i=0;i<c->n;i++){
+             ChkOpRec* r = c->ops[i];
+             if (r->key != k) { c->ops[w++] = r; continue; }
+             if (keep_synth && r == keep_synth) { c->ops[w++] = r; continue; }
+-            if (blk && r >= &blk->rec[0] && r < &blk->rec[SYN_KEEP] &&
+-                (int)(r - &blk->rec[0]) < blk->n){
+-                c->ops[w++] = r;        /* active possibly-final slot */
+-                continue;
+-            }
++            if (blk && r >= &blk->rec[0] && r < &blk->rec[SYN_KEEP])
++                continue;   /* slot record: rewritten above, re-appended below */
+             if (r->ok == 2){
+                 int kept = 0;
+                 for (int j=0;j<nkeep;j++) if (keep_maybe[j]==r){ kept=1; break; }
+@@ -943,16 +994,35 @@ void a_check_tick(AChecker* c){
+         }
+         c->n = w;
+ 
+-        /* newly activated slots enter the op list (slots [0, live) were
+-         * already in it — pointer-stable, updated in place) */
++        /* every active slot enters the op list — ALL slot records were
++         * dropped by the compaction above, so [0, blk->n) is appended
++         * whole. Pointer-stable (blk->rec never moves); the set in
++         * c->ops after this loop is EXACTLY the active slots. */
+         if (blk){
+-            for (int i = prev_live; i < blk->n; i++)
++            for (int i = 0; i < blk->n; i++)
+                 if (check_append(c, &blk->rec[i]) != A_OK)
+                     g_unverified++;   /* the slot's value left unchecked */
+             blk->live = blk->n;
+         }
+         free(recs);
+     }
++    if (getenv("KWATCH")){
++        static u64 kw2; static int kw2_init;
++        if (!kw2_init){ kw2 = strtoull(getenv("KWATCH"),0,10); kw2_init = 1; }
++        if (kw2 != (u64)-1){
++            fprintf(stderr, "[foldret] key=%llu ops:", (unsigned long long)kw2);
++            for (size_t i=0;i<c->n;i++){
++                ChkOpRec* r = c->ops[i];
++                if (r->key != kw2) continue;
++                fprintf(stderr, " [%c s=%llu e=%llu ok=%d v=%llu c%llu r%llu]",
++                    r->op==CHK_PUT?'P':(r->op==CHK_DEL?'D':'G'),
++                    (unsigned long long)r->start, (unsigned long long)r->end,
++                    r->ok, (unsigned long long)r->val,
++                    (unsigned long long)r->client, (unsigned long long)r->req_id);
++            }
++            fprintf(stderr, "\n");
++        }
++    }
+     free(keys); free(buckets); free(bn);
+     a_hmap_free(quiet);
+ }
+diff --git a/src/sim/sim.c b/src/sim/sim.c
+index b7b34e8..32ef5a5 100644
+--- a/src/sim/sim.c
++++ b/src/sim/sim.c
+@@ -326,6 +326,12 @@ static void client_recv(void* ctx, u32 src, u32 stream, u16 mtype, const u8* pay
+         /* completed */
+         if (m.granted == 1) s->st.client_acked++;
+         if (c->rec){
++            if (getenv("CHQDBG"))
++                fprintf(stderr, "[recdone] t=%llu cid=%u req=%llu op=%d k=%llu v=%llu start=%llu end=%llu ok=%d ret=%llu\n",
++                    (unsigned long long)s->now, c->id, (unsigned long long)c->req_id,
++                    (int)c->op, (unsigned long long)c->k, (unsigned long long)c->v,
++                    (unsigned long long)c->start_t, (unsigned long long)s->now,
++                    m.granted==1 ? 1 : 0, (unsigned long long)m.v);
+             if (c->op==CL_OP_GET)
+                 a_check_update(s->chk, c->rec, s->now, m.granted==1 ? 1 : 0, m.v);
+             else if (c->op==CL_OP_PUT || c->op==CL_OP_DEL)

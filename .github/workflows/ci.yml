@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# Machine law note: the laptop's load < 3.0 / one-heavy-process discipline
+# is for the operator's box. GitHub-hosted runners are CI — exempt by the
+# plan's item 63 wording; parallelism is bounded by the runner's cores.
+jobs:
+  build-and-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dev tools (C17, ARM cross + qemu, static analysis)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential gcc gcc-aarch64-linux-gnu \
+            libc6-dev-arm64-cross qemu-user \
+            sparse coccinelle python3
+
+      - name: Build (release, -Werror -pedantic -Wconversion clean)
+        run: make -j"$(nproc)"
+
+      - name: Selftest (15/15)
+        run: bin/alecto-sim selftest
+
+      - name: Byte-identity anchor (test_tx 7,859,429, md5 843ecaa5...)
+        run: |
+          bin/test_tx 31337 | tee /tmp/test_tx.out
+          test "$(md5sum /tmp/test_tx.out | cut -d' ' -f1)" = "843ecaa52a3e5bfb660c5702400192dd"
+
+      - name: Wiring and contract gates
+        run: |
+          make audit-tests
+          make audit-knobs
+          make gen-check
+          make docs-check
+
+      - name: Static analysis census
+        run: make static-check
+
+      - name: ARM64 differential (qemu-aarch64)
+        run: make aarch64-check
+
+      - name: Full battery (check-v2)
+        env:
+          ALECTO_FTS_DOCS: "600"
+        run: make check-v2
+
+  # The ARM box runbook (native silicon) is PENDING-ARM-HARDWARE; the
+  # qemu differential above is the standing gate (plan item 64).

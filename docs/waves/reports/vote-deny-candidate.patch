@@ -1,0 +1,39 @@
+diff --git a/src/consensus/raft.c b/src/consensus/raft.c
+--- a/src/consensus/raft.c
++++ b/src/consensus/raft.c
+@@ -593,9 +593,8 @@ static void h_vote_req(ARaft* r, u32 src, const ARMsg* m){
+      * dead leader is still replaced after at most one election
+      * timeout. */
+     if (m->term > r->current_term &&
+-        (r->state == RAFT_LEADER ||
+-         (r->leader_seen_us &&
+-          r->env->now_us < r->leader_seen_us + r->cfg.election_us))){
++        (r->leader_seen_us &&
++         r->env->now_us < r->leader_seen_us + r->cfg.election_us)){
+         if (getenv("TERMDBG"))
+             fprintf(stderr, "[t=%llu node%u g%u] VOTE-DENY from %u term=%llu (mine=%llu state=%d deadline=%llu)\n",
+                 (unsigned long long)r->env->now_us, r->cfg.self_id, r->cfg.group, src,
+--
+2.39.2
+
+# THE LEASE AGENT'S CANDIDATE (preserved for the record — BLOCKED, not landed)
+#
+# This file landed EMPTY in the wave-1 record (recovered post-reboot as
+# main-tree WIP); its content is reconstructed verbatim here from the
+# finding's own words ("Remove `r->state == RAFT_LEADER ||` from the deny
+# condition") and verified byte-equivalent to the diff the wave-2 forensic
+# applied and re-tested (alpha-consensus-01.md: the seed-2 gate — 1
+# linearizability violation, ALECTO_LEASE_READS=0, reproduced twice).
+#
+# L's safety argument for it: a challenger's quorum must include a
+# barrier-acking follower (the follower-deny) or the old leader itself —
+# whose grant raft already gates on log-up-to-dateness, which no stale
+# challenger passes.
+#
+# Why it stays blocked: with it applied, the ReadIndex-only chaos leg drops
+# to 11-12/13 where the shipped tree answers 13/13 (the seed-2 forensic:
+# the step-down churn displaces the schedule into the B12 phantom-fork
+# window — a read served off a diverged branch, value no write ever
+# carried). The landed fix keeps the leader in the deny but anchors its
+# window on the last QUORUM-CONFIRMED contact (quorum_seen_us) — the
+# wedge dies, the lease proof keeps its leg.

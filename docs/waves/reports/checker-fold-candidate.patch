@@ -1,0 +1,180 @@
+diff --git a/src/sim/check.c b/src/sim/check.c
+index 4af7478..c3ba703 100644
+--- a/src/sim/check.c
++++ b/src/sim/check.c
+@@ -701,7 +701,12 @@ static int chkrec_cmp(const void* A, const void* B){
+  *        unboundedly late — it pins nothing).
+  * A read that started after w's end and saw something else pins a write
+  * after w, so w can no longer be final and no later read may reach its
+- * value through it. */
++ * value through it.
++ *
++ * A1 alpha wave-1: pf_final now gates ONLY the baseline synth (the
++ * end-time-last write). The candidate set keeps every acked write —
++ * this test's "no later read may reach its value" premise is unsound
++ * under possibly-phantom successors (see the candidate loop below). */
+ static int pf_final(AChecker* c, u64 k, ChkOpRec** recs, int n, u64 max_start,
+                     ChkOpRec** km, int nkm, ChkOpRec* w){
+     if (max_start > w->end) return 0;              /* (i) */
+@@ -845,11 +850,26 @@ void a_check_tick(AChecker* c){
+             }
+         }
+ 
+-        /* 6A: the possibly-final folded ACKED writes. Every value that
+-         * can still be the register's current content survives as a
+-         * synthetic record with its real interval; everything else is
+-         * dropped — its end-time successor forces it under every later
+-         * write, so no post-fold read can legally reach it. */
++        /* 6A: the folded ACKED writes. A1 alpha wave-1 (the seed-2
++         * forensic): every ACKED write of the window survives as a
++         * synthetic record with its real interval — the old
++         * possibly-final filter (pf_final) dropped any write whose
++         * end-time successor "forced it under every later write, so no
++         * post-fold read could legally reach it". That premise treats an
++         * ack as a hard fact; in the lying-drive fault model the
++         * successor itself can be a phantom ack that the lost-ack
++         * demotion later excuses — and once the successor is demoted,
++         * the dropped write is the ONLY justification for reads that
++         * legitimately observed its value. The demote machinery could
++         * then no longer rescue the window and one durability loss
++         * (the phantom) was miscounted as N linearizability violations
++         * (seed 2: 3 violations, 0 lost acks; the fold had discarded
++         * the 44.13s acked write whose value all three reads lawfully
++         * returned). Retaining all acked values keeps the demote loop's
++         * evidence intact; the phantom is still excused (lost ack) and
++         * the reads are classified as its designed cost. Bounded as
++         * before: value-deduped, SYN_KEEP cap, overflow reported
++         * through g_unverified — never silent. */
+         ChkOpRec** cand = (ChkOpRec**)malloc((size_t)n * sizeof(ChkOpRec*));
+         int ncand = 0;
+         int last_final = last ? pf_final(c, k, recs, n, max_start,
+@@ -863,8 +883,6 @@ void a_check_tick(AChecker* c){
+                 if (r->ok != 1) continue;
+                 if (base_covered && r->op == CHK_PUT && r->val == last->val)
+                     continue;               /* the baseline covers it */
+-                if (!pf_final(c, k, recs, n, max_start, keep_maybe, nkeep, r))
+-                    continue;
+                 if (r->op == CHK_DEL){
+                     if (!del_rep || r->end > del_rep->end) del_rep = r;
+                     continue;
+@@ -888,6 +906,80 @@ void a_check_tick(AChecker* c){
+             }
+         }
+ 
++        /* A1 alpha wave-1 (the seed-7 forensic): the psyn slots MUST be
++         * filled BEFORE the baseline's in-place update. The old
++         * baseline record is itself a live candidate whenever it stops
++         * being possibly-final (base_covered flips false, or a later
++         * write supersedes it) — and the baseline update
++         * (keep_synth->val/end = last's) used to run first, mutating
++         * that record UNDER cand[]'s feet: the slot meant to preserve
++         * the old value received a duplicate of the new last write
++         * instead, and the old acked value left the retained history
++         * entirely (seed 7 key 18: the 344.89s acked write vanished at
++         * the fold that promoted the 346.09s pair; the orphaned read
++         * 3s later was counted a violation, POSSMISS). Fill first from
++         * the pristine cand, then mutate. */
++
++        /* the psyn slots: candidates in, newest first. The block is
++         * fetched UNCONDITIONALLY (created only when there are
++         * candidates): a fold with no candidates must still recognize
++         * and drop the key's stale slot records below. */
++        if (getenv("KWATCH")){
++            static u64 kw3; static int kw3_init;
++            if (!kw3_init){ kw3 = strtoull(getenv("KWATCH"),0,10); kw3_init = 1; }
++            if (k == kw3){
++                fprintf(stderr, "[foldcand] key=%llu base_covered=%d last=%s "
++                    "ncand=%d:", (unsigned long long)k, base_covered,
++                    last ? "yes" : "no", ncand);
++                for (int i=0;i<ncand;i++)
++                    fprintf(stderr, " [%c e=%llu v=%llu]",
++                        cand[i]->op==CHK_PUT?'P':'D',
++                        (unsigned long long)cand[i]->end,
++                        (unsigned long long)cand[i]->val);
++                fprintf(stderr, "\n");
++            }
++        }
++        PSynBlock* blk = NULL;
++        {
++            u64 bv = 0;
++            if (a_hmap_get(c->psyn, k, &bv)==A_OK) blk = (PSynBlock*)bv;
++            if (ncand > 0 && !blk){
++                blk = (PSynBlock*)calloc(1, sizeof(PSynBlock));
++                if (blk){
++                    blk->next = c->psyn_blocks;
++                    c->psyn_blocks = blk;
++                    a_hmap_put(c->psyn, k, (u64)blk);
++                }
++            }
++        }
++        if (blk){
++            /* A1 alpha wave-1 (the seed-7 forensic, root 2): the refill
++             * MUST NOT alias its sources. cand[] may itself point INTO
++             * blk->rec[] (the previous fold's retained slots are this
++             * fold's candidates again) — writing blk->rec[0] from
++             * cand[0] used to overwrite cand[1]'s storage mid-loop and
++             * every slot filled with copy 0 (observed: three identical
++             * c44 clones where c47 and the 344.89s write should be;
++             * the orphaned read became the violation). Snapshot the
++             * candidates first — bounded by the cap — then refill. */
++            ChkOpRec cand_snap[SYN_KEEP];
++            int nsnap = ncand < SYN_KEEP ? ncand : SYN_KEEP;
++            for (int i=0;i<nsnap;i++) cand_snap[i] = *cand[i];
++            blk->n = 0;
++            for (int i=0;i<nsnap;i++){
++                ChkOpRec* s = &blk->rec[blk->n++];
++                s->start = cand_snap[i].start;
++                s->end   = cand_snap[i].end;
++                s->op    = cand_snap[i].op;
++                s->key   = k;
++                s->val   = (s->op == CHK_DEL) ? 0 : cand_snap[i].val;
++                s->ok    = 1;
++                s->ret   = 0;
++                s->client = 0;
++                s->req_id = 0;
++            }
++        }
++
+         /* the baseline: the last acked PUT, updated in place. 6A: it is
+          * retained ONLY while possibly-final — the register provably
+          * moved past a non-final last write (a newer write started
+@@ -923,39 +1015,6 @@ void a_check_tick(AChecker* c){
+          * blocking contribution to max_start at every later fold. */
+         if (keep_synth && last) keep_synth->start = last->start;
+ 
+-        /* the psyn slots: candidates in, newest first. The block is
+-         * fetched UNCONDITIONALLY (created only when there are
+-         * candidates): a fold with no candidates must still recognize
+-         * and drop the key's stale slot records below. */
+-        PSynBlock* blk = NULL;
+-        {
+-            u64 bv = 0;
+-            if (a_hmap_get(c->psyn, k, &bv)==A_OK) blk = (PSynBlock*)bv;
+-            if (ncand > 0 && !blk){
+-                blk = (PSynBlock*)calloc(1, sizeof(PSynBlock));
+-                if (blk){
+-                    blk->next = c->psyn_blocks;
+-                    c->psyn_blocks = blk;
+-                    a_hmap_put(c->psyn, k, (u64)blk);
+-                }
+-            }
+-        }
+-        if (blk){
+-            blk->n = 0;
+-            for (int i=0;i<ncand;i++){
+-                ChkOpRec* s = &blk->rec[blk->n++];
+-                ChkOpRec* r = cand[i];
+-                s->start = r->start;
+-                s->end = r->end;
+-                s->op = r->op;
+-                s->key = k;
+-                s->val = (r->op == CHK_DEL) ? 0 : r->val;
+-                s->ok = 1;
+-                s->ret = 0;
+-                s->client = 0;
+-                s->req_id = 0;
+-            }
+-        }
+         free(cand);
+ 
+         /* compaction: keep the baseline and the retained maybes. ALL slot

@@ -1,0 +1,14 @@
+build/
+build-*/        
+# sanitizer/out-of-tree build variants (v2.1.2 release cleanup)
+bin/
+live-chaos-data/
+*.o
+*.d
+gmon.out
+gauntlet-data/
+bench-reads-data/
+# A1 bench_reads' working dirs (rm -rf'd per run; never committed)
+# the Part-E baseline benches' working dirs (same law)
+.bench-data/
+.operator-notes.md

@@ -1,0 +1,7 @@
+# Alecto security disclosure — see docs/security/disclosure.md
+# Contact is the documented placeholder: the repository publishes no
+# real address at this tree; LICENSE Licensor is Inan (the Alecto
+# author). .invalid is reserved by RFC 2606. Replace when pinned.
+Contact: mailto:security@alecto.invalid
+Expires: 2027-06-15T00:00:00.000Z
+Preferred-Languages: en
